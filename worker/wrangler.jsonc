@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "telegram-job-monitor-bot",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-12-01",
+	"kv_namespaces": [
+		{
+			"binding": "MONITOR_KV",
+			"id": "ee2d1d3616ae41dea4bda73dfa4d27d4"
+		}
+	]
+}
