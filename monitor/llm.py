@@ -33,7 +33,7 @@ def evaluate_vacancy(
     text: str,
     profile: str,
     api_key: str,
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-flash-latest",
 ) -> LLMVerdict:
     """Evaluate a Telegram post with Google Gemini and return a structured verdict.
 
