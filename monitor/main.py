@@ -30,7 +30,7 @@ async def run() -> None:
     bot_token = _require_env("TELEGRAM_BOT_TOKEN")
     allowed_chat_id = _require_env("ALLOWED_CHAT_ID")
     gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    gemini_model = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
+    gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     api_client = WorkerApiClient(worker_url, internal_secret)
     config = await api_client.get_config()

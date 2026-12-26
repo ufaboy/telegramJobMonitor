@@ -13,7 +13,7 @@ GitHub Actions (cron */5 * * * *)
   1. Читает config & state из Worker (/api/config, /api/state)
   2. Читает новые посты из каналов через Telegram MTProto (Telethon + StringSession)
   3. Этап 1: ключевые слова / стоп-слова + дедупликация по хэшу
-  4. Этап 2: оценка релевантности и резюме через Google Gemini (gemini-flash-latest)
+  4. Этап 2: оценка релевантности и резюме через Google Gemini (gemini-3.5-flash-lite)
   5. Отправляет уведомление через Telegram Bot API (с кнопкой-ссылкой на пост)
   6. Сохраняет обновлённый state в Worker (PUT /api/state) — 1 запись за запуск
 ```
@@ -46,7 +46,7 @@ GitHub Actions (cron */5 * * * *)
 ### 2. Получи ключ Google Gemini
 
 - Перейди в https://aistudio.google.com/apikey и создай бесплатный API-ключ (`GEMINI_API_KEY`).
-- По умолчанию используется `gemini-flash-latest` (можно переопределить через `GEMINI_MODEL`).
+- По умолчанию используется `gemini-3.5-flash-lite` (можно переопределить через `GEMINI_MODEL`).
 
 ### 3. Задеплой Cloudflare Worker + KV
 
@@ -110,7 +110,7 @@ curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
 | `TELEGRAM_BOT_TOKEN` | Токен от @BotFather |
 | `ALLOWED_CHAT_ID` | Твой числовой Telegram ID |
 | `GEMINI_API_KEY` | Ключ из Google AI Studio |
-| `GEMINI_MODEL` | *(необязательно)* по умолчанию `gemini-flash-latest` |
+| `GEMINI_MODEL` | *(необязательно)* по умолчанию `gemini-3.5-flash-lite` |
 
 ---
 
